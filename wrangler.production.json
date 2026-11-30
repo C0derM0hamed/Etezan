@@ -1,0 +1,40 @@
+{
+  "name": "etzan",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "etzan-production",
+      "database_id": "85aa14e9-6146-4045-93ec-81b4ebaee8c1"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "account_id": "1c28c2e54d82403e114b6eb35f17a4ce",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    }
+  },
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.1-flash-lite",
+    "GEMINI_SCOPE": "professional",
+    "GEMINI_DAILY_LIMIT": "10"
+  }
+}

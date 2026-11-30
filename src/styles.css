@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "EtzanArabic";
+  src: url("./dashboard/fonts/NotoKufiArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EtzanArabic";
+  src: url("./dashboard/fonts/NotoKufiArabic-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EtzanArabic";
+  src: url("./dashboard/fonts/NotoKufiArabic-Bold.ttf") format("truetype");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core surfaces */
+  --bg-canvas: #e2ebe3;
+  --bg-canvas-soft: #eaf1eb;
+  --surface-card: rgba(255, 255, 255, 0.88);
+  --surface-card-strong: #ffffff;
+  --surface-subtle: #f4f8f5;
+  --border-subtle: rgba(23, 75, 59, 0.11);
+  --border-strong: rgba(23, 75, 59, 0.2);
+
+  /* Sidebar deep botanical emerald */
+  --sidebar-top: #124837;
+  --sidebar-mid: #0e3a2c;
+  --sidebar-bottom: #0b2d22;
+  --sidebar-active: #549f68;
+  --sidebar-active-hover: #488e5b;
+
+  /* Typography */
+  --text-primary: #172822;
+  --text-secondary: #435750;
+  --text-muted: #60726b;
+
+  /* Semantic Palette — WCAG AA checked foregrounds + muted tinted surfaces */
+  --sem-positive: #548268;
+  --sem-positive-strong: #2d7a4f;
+  --sem-positive-text: #1c4a32;
+  --sem-positive-surface: #ebf5ee;
+  --sem-positive-border: #c5e0cd;
+
+  --sem-unwanted: #b87565;
+  --sem-unwanted-strong: #a85645;
+  --sem-unwanted-text: #743427;
+  --sem-unwanted-surface: #faefec;
+  --sem-unwanted-border: #e8cdc5;
+
+  --sem-schedule: #6085a6;
+  --sem-schedule-strong: #3b71a1;
+  --sem-schedule-text: #1f486b;
+  --sem-schedule-surface: #edf4fa;
+  --sem-schedule-border: #c5daec;
+
+  --sem-learning: #8975a9;
+  --sem-learning-strong: #735ba0;
+  --sem-learning-text: #453366;
+  --sem-learning-surface: #f2eef9;
+  --sem-learning-border: #d7cbeb;
+
+  --sem-reminder: #b68a4d;
+  --sem-reminder-strong: #a6742e;
+  --sem-reminder-text: #694513;
+  --sem-reminder-surface: #faf3e6;
+  --sem-reminder-border: #e7d4b0;
+
+  --sem-neutral: #737b80;
+  --sem-neutral-text: #424b50;
+  --sem-neutral-surface: #f0f3f1;
+  --sem-neutral-border: #d5ddd8;
+
+  --sem-danger: #c0392b;
+  --sem-danger-text: #8b2017;
+  --sem-danger-surface: #fdeceb;
+  --sem-danger-border: #f1c3be;
+
+  --radius-card: 22px;
+  --radius-tile: 14px;
+  --shadow-card: 0 8px 26px -14px rgba(17, 68, 52, 0.14), 0 1px 3px rgba(17, 68, 52, 0.05);
+  --shadow-pill: 0 4px 14px -6px rgba(17, 68, 52, 0.14);
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: "EtzanArabic", "Cairo", "Tajawal", "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background:
+      radial-gradient(circle at 86% 6%, rgba(164, 203, 174, 0.34), transparent 38%),
+      radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.52), transparent 42%),
+      radial-gradient(circle at 22% 88%, rgba(190, 213, 198, 0.35), transparent 46%),
+      linear-gradient(155deg, #e7f0e8 0%, #dde8df 52%, #d8e5db 100%);
+    color: var(--text-primary);
+    line-height: 1.55;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--sem-schedule-strong);
+    outline-offset: 2px;
+  }
+}
+
+.etzan-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
+}
+
+.etzan-card-solid {
+  background: var(--surface-card-strong);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
+}
+
+.etzan-pill {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-pill);
+}
+
+.etzan-sidebar {
+  background:
+    radial-gradient(ellipse 95% 42% at 50% 62%, rgba(235, 190, 118, 0.24), transparent 64%),
+    radial-gradient(ellipse 80% 34% at 46% 72%, rgba(113, 165, 130, 0.2), transparent 72%),
+    linear-gradient(180deg, var(--sidebar-top) 0%, var(--sidebar-mid) 54%, var(--sidebar-bottom) 100%);
+}
+
+.etzan-metric-green {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 245, 238, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+}
+
+.etzan-metric-blue {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 243, 252, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+}
+
+.etzan-metric-amber {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(252, 243, 230, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+}
+
+.etzan-metric-lavender {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 237, 252, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 75, 59, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 75, 59, 0.34);
+}
